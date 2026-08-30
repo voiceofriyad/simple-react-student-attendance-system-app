@@ -53,6 +53,54 @@ function App() {
       alert("Please Write Something....");
     }
   };
+
+  const presentHandler = (studentId) => {
+    const student = allStudents.find((item) => item.id === studentId);
+    if (student.isPresent === true) {
+      alert("This Student is Already in the Present List");
+    } else if (student.isPresent === false) {
+      alert("This Student is Already in the Absent List");
+    } else if (student.isPresent === undefined) {
+      setAllStudents(
+        allStudents.map((item) => {
+          if (item.id === studentId) {
+            item.isPresent = true;
+          }
+          return item;
+        }),
+      );
+    }
+  };
+
+  const absentHandler = (studentId) => {
+    const student = allStudents.find((item) => item.id === studentId);
+    if (student.isPresent === true) {
+      alert("This Student is Already in the Present List");
+    } else if (student.isPresent === false) {
+      alert("This Student is Already in the Absent List");
+    } else if (student.isPresent === undefined) {
+      setAllStudents(
+        allStudents.map((item) => {
+          if (item.id === studentId) {
+            item.isPresent = false;
+          }
+          return item;
+        }),
+      );
+    }
+  };
+
+  const toggleHandler = (studentId) => {
+    setAllStudents(
+      allStudents.map((item) => {
+        if (item.id === studentId) {
+          item.isPresent = !item.isPresent;
+        }
+
+        return item;
+      }),
+    );
+  };
   return (
     <div className="App">
       <form
@@ -81,17 +129,47 @@ function App() {
                 <button onClick={() => deleteHandler(student.id)}>
                   Delete
                 </button>
-                <button>Present</button>
-                <button>Absent</button>
+                <button onClick={() => presentHandler(student.id)}>
+                  Present
+                </button>
+                <button onClick={() => absentHandler(student.id)}>
+                  Absent
+                </button>
               </li>
             ))}
           </ul>
         </div>
+
         <div className="present-list">
           <h2>Present Students</h2>
+          <ul>
+            {allStudents
+              .filter((item) => item.isPresent === true)
+              .map((student) => (
+                <li key={student.id}>
+                  <span>{student.name}</span>
+                  <button onClick={() => toggleHandler(student.id)}>
+                    Accidentally Added
+                  </button>
+                </li>
+              ))}
+          </ul>
         </div>
+
         <div className="absent-list">
           <h2>Absent Students</h2>
+          <ul>
+            {allStudents
+              .filter((item) => item.isPresent === false)
+              .map((student) => (
+                <li key={student.id}>
+                  <span>{student.name}</span>
+                  <button onClick={() => toggleHandler(student.id)}>
+                    Accidentally Added
+                  </button>
+                </li>
+              ))}
+          </ul>
         </div>
       </div>
     </div>

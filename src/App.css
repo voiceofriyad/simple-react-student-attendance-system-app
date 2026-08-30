@@ -23,3 +23,11 @@ li {
 h2 {
   text-align: center;
 }
+
+button {
+  margin: 2px;
+}
+
+button[type="submit"] {
+  margin-left: 10px;
+}
