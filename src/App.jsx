@@ -19,6 +19,11 @@ function App() {
       alert("Please Add a Student First");
     }
   };
+
+  const deleteHandler = (studentId) => {
+    const newStudent = allStudents.filter((item) => item.id !== studentId);
+    setAllStudents(newStudent);
+  };
   return (
     <div className="App">
       <form className="form" onSubmit={createHandler}>
@@ -39,7 +44,9 @@ function App() {
               <li key={student.id}>
                 <span>{student.name}</span>
                 <button>Edit</button>
-                <button>Delete</button>
+                <button onClick={() => deleteHandler(student.id)}>
+                  Delete
+                </button>
                 <button>Present</button>
                 <button>Absent</button>
               </li>
